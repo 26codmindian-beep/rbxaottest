@@ -1,0 +1,54 @@
+local Players = game:GetService("Players")  
+
+local Plr = Players.LocalPlayer
+
+print("ROBLOXSCRIPT ACTIVATED BY " .. Plr.Name)
+
+local ScreenGui = Instance.new("ScreenGui")  
+ScreenGui.Name = "ROBLOXSCRIPT_MENU"  
+ScreenGui.Parent = Plr.PlayerGui or workspace
+
+local MainFrame = Instance.new("Frame")  
+MainFrame.Size = UDim2.new(0, 300, 0, 200)  
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -100)  
+MainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)  
+MainFrame.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")  
+Title.Size = UDim2.new(1, 0, 0, 40)  
+Title.Text = "ROBLOXSCRIPT GENERATOR"  
+Title.Font = Enum.Font.SourceSansBold  
+Title.TextSize = 24  
+Title.TextColor3 = Color3.new(1,1,1)  
+Title.Parent = MainFrame
+
+local CloseBtn = Instance.new("TextButton")  
+CloseBtn.Size = UDim2.new(0, 40, 0, 40)  
+CloseBtn.Position = UDim2.new(1, -40, 0, 0)  
+CloseBtn.Text = "X"  
+CloseBtn.Parent = MainFrame
+
+CloseBtn.Activated:Connect(function()  
+ScreenGui:Destroy()  
+end)
+
+local ExecuteBtn = Instance.new("TextButton")  
+ExecuteBtn.Size = UDim2.new(0.8, 0, 0, 50)  
+ExecuteBtn.Position = UDim2.new(0.1, 0, 0.5, 0)  
+ExecuteBtn.Text = "EXECUTE SCRIPT"  
+ExecuteBtn.Parent = MainFrame
+
+ExecuteBtn.Activated:Connect(function()  
+print("ROBLOXSCRIPT INJECTED")  
+for i = 1, 10 do  
+local Part = Instance.new("Part")  
+Part.Name = "GeneratedPart" .. i  
+Part.Parent = workspace  
+Part.Size = Vector3.new(2,2,2)  
+Part.Position = Vector3.new(i*5, 5,0)  
+Part.BrickColor = BrickColor.new("Bright green")  
+Part.Anchored = true  
+end  
+end)
+
+print("ROBLOXSCRIPT MENU CREATED")  
